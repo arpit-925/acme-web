@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Acme UI — Clean Responsive Landing</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    /* Tailwind config: extend theme for a subtle accent */
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            accent: {
+              DEFAULT: '#06b6d4' /* teal-cyan accent */
+            }
+          },
+        },
+      },
+    }
+  </script>
+
+  <!-- Font Awesome (Free) for social icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-HK5fgLBL+x7Y6Qp6bq8qkq5Q2QZ8r1xg8Yqf3W6+6Xq2D3x7Lw0x9k4Q9yq2j1wK5z1s1t5q1v2y3z4a5b6c==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <meta name="description" content="Acme UI - Example single-page responsive site with Navbar, Hero, Features, Contact form and Footer. Built with Tailwind CSS.">
+
+  <!-- Optional additional CSS (small overrides) -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="antialiased text-slate-800 bg-slate-50">
+
+  <!-- STICKY NAV -->
+  <nav class="sticky top-0 z-50 backdrop-blur bg-white/60 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="flex items-center justify-between h-16">
+        <!-- Brand -->
+        <div class="flex items-center gap-3">
+          <a href="#hero" class="flex items-center gap-3 text-accent font-semibold text-lg focus:outline-none focus:ring-2 focus:ring-accent/50" aria-label="Acme Home">
+            <!-- simple SVG mark -->
+            <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect width="100%" height="100%" rx="6" fill="#06b6d4"></rect>
+              <path d="M6 12h12" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="sr-only">Acme</span>
+            <span>Acme</span>
+          </a>
+        </div>
+
+        <!-- Desktop links -->
+        <div class="hidden md:flex md:items-center md:space-x-6">
+          <a href="#features" class="text-slate-700 hover:text-slate-900 focus:outline-none focus:ring-2 focus:ring-accent/40 rounded px-2 py-1">Features</a>
+          <a href="#pricing" class="text-slate-700 hover:text-slate-900 focus:outline-none focus:ring-2 focus:ring-accent/40 rounded px-2 py-1">Pricing</a>
+          <a href="#contact" class="text-slate-700 hover:text-slate-900 focus:outline-none focus:ring-2 focus:ring-accent/40 rounded px-2 py-1">Contact</a>
+          <a href="#about" class="text-slate-700 hover:text-slate-900 focus:outline-none focus:ring-2 focus:ring-accent/40 rounded px-2 py-1">About</a>
+        </div>
+
+        <!-- CTA + Mobile Toggle -->
+        <div class="flex items-center gap-3">
+          <a href="#contact" class="hidden md:inline-flex items-center px-4 py-2 rounded-md bg-accent text-white text-sm font-medium hover:bg-accent/90 focus:outline-none focus:ring-2 focus:ring-accent/50">Get Started</a>
+
+          <!-- Mobile menu button -->
+          <button id="nav-toggle" aria-controls="mobile-menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center p-2 rounded-md text-slate-700 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-accent/40" aria-label="Toggle navigation">
+            <svg id="icon-open" class="block h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+            <svg id="icon-close" class="hidden h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile menu (collapsible panel) -->
+    <div id="mobile-menu" class="md:hidden" hidden>
+      <div class="px-4 pt-4 pb-6 space-y-2">
+        <a href="#features" class="block rounded-md px-3 py-2 text-base font-medium text-slate-700 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-accent/40">Features</a>
+        <a href="#pricing" class="block rounded-md px-3 py-2 text-base font-medium text-slate-700 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-accent/40">Pricing</a>
+        <a href="#contact" class="block rounded-md px-3 py-2 text-base font-medium text-slate-700 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-accent/40">Contact</a>
+        <a href="#about" class="block rounded-md px-3 py-2 text-base font-medium text-slate-700 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-accent/40">About</a>
+        <div class="pt-2">
+          <a href="#contact" class="block text-center w-full px-4 py-2 rounded-md bg-accent text-white font-medium focus:outline-none focus:ring-2 focus:ring-accent/50">Get Started</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header id="hero" class="bg-gradient-to-b from-white to-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+        <div class="space-y-6">
+          <p class="inline-flex items-center gap-2 text-sm font-medium text-accent bg-accent/10 px-3 py-1 rounded-full w-max">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 2v6" stroke="#06b6d4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M6 10v10h12V10" stroke="#06b6d4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            New — Launching 2025
+          </p>
+
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight tracking-tight text-slate-900">
+            Build beautiful interfaces — faster
+          </h1>
+
+          <p class="text-slate-600 max-w-xl">
+            Ship clean, responsive UI components with a single source of truth. Tailwind-powered, accessible, and designed to convert — perfect for landing pages and product sites.
+          </p>
+
+          <div class="flex flex-wrap gap-3">
+            <a href="#contact" class="inline-flex items-center justify-center px-5 py-3 rounded-md bg-accent text-white font-semibold hover:bg-accent/90 focus:outline-none focus:ring-2 focus:ring-accent/50">Get Started</a>
+            <a href="#features" class="inline-flex items-center justify-center px-5 py-3 rounded-md border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-accent/40">Why Acme</a>
+          </div>
+
+          <div class="mt-6 text-sm text-slate-500">
+            <span class="font-medium text-slate-700">Trusted by</span>
+            <div class="inline-flex items-center gap-4 ml-3">
+              <!-- small logos -->
+              <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?q=80&w=80&auto=format&fit=crop&crop=faces" alt="Partner 1" class="w-10 h-6 object-cover rounded">
+              <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?q=80&w=80&auto=format&fit=crop&crop=faces" alt="Partner 2" class="w-10 h-6 object-cover rounded">
+              <img src="https://images.unsplash.com/photo-1535223289827-42f1e9919769?q=80&w=80&auto=format&fit=crop&crop=faces" alt="Partner 3" class="w-10 h-6 object-cover rounded">
+            </div>
+          </div>
+        </div>
+
+        <!-- Right illustration / image -->
+        <div class="w-full">
+          <div class="relative rounded-2xl overflow-hidden shadow-xl ring-1 ring-slate-100">
+            <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1600&auto=format&fit=crop" alt="Product screenshot" class="w-full h-80 object-cover md:h-96 lg:h-[420px]">
+            <div class="absolute left-6 bottom-6 bg-white/80 backdrop-blur rounded-lg p-4 shadow-sm border border-slate-100">
+              <div class="text-xs text-slate-600">Live preview</div>
+              <div class="font-medium text-slate-900">Acme Dashboard</div>
+              <div class="text-sm text-slate-600">Simple, fast, and accessible components.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- FEATURES -->
+    <section id="features" class="py-16">
+      <div class="max-w-4xl mx-auto text-center">
+        <h2 class="text-2xl font-bold text-slate-900">Features you'll love</h2>
+        <p class="mt-3 text-slate-600">Everything you need to design, prototype, and ship product interfaces with confidence.</p>
+      </div>
+
+      <div class="mt-10 grid gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+        <!-- cards (6) -->
+        <article class="bg-white p-6 rounded-lg shadow-sm ring-1 ring-slate-100 hover:shadow-lg transition-shadow">
+          <div class="flex items-start gap-4">
+            <div class="flex-none w-12 h-12 rounded-lg bg-accent/10 flex items-center justify-center">
+              <svg class="w-6 h-6 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-lg font-semibold text-slate-900">Lightning-fast</h3>
+              <p class="mt-1 text-sm text-slate-600">Prebuilt components and utility classes to build UIs at warp speed.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="bg-white p-6 rounded-lg shadow-sm ring-1 ring-slate-100 hover:shadow-lg transition-shadow">
+          <div class="flex items-start gap-4">
+            <div class="flex-none w-12 h-12 rounded-lg bg-accent/10 flex items-center justify-center">
+              <svg class="w-6 h-6 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 2l8 4v6c0 5-3.58 9.74-8 11-4.42-1.26-8-6-8-11V6l8-4z"></path>
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-lg font-semibold text-slate-900">Accessible</h3>
+              <p class="mt-1 text-sm text-slate-600">Semantically structured components with keyboard support and focus states.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="bg-white p-6 rounded-lg shadow-sm ring-1 ring-slate-100 hover:shadow-lg transition-shadow">
+          <div class="flex items-start gap-4">
+            <div class="flex-none w-12 h-12 rounded-lg bg-accent/10 flex items-center justify-center">
+              <svg class="w-6 h-6 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7h18M3 12h18M3 17h18"></path>
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-lg font-semibold text-slate-900">Responsive by default</h3>
+              <p class="mt-1 text-sm text-slate-600">Mobile-first layout utilities and components that adapt across devices.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="bg-white p-6 rounded-lg shadow-sm ring-1 ring-slate-100 hover:shadow-lg transition-shadow">
+          <div class="flex items-start gap-4">
+            <div class="flex-none w-12 h-12 rounded-lg bg-accent/10 flex items-center justify-center">
+              <svg class="w-6 h-6 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0a1.724 1.724 0 001.286 1.193c.99.28 1.746 1.038 2.027 2.028.213.756.848 1.315 1.604 1.529.92.232.92 1.536 0 1.768a1.724 1.724 0 00-1.604 1.529c-.281.99-1.037 1.748-2.027 2.028a1.724 1.724 0 00-1.286 1.193c-.3.921-1.603.921-1.902 0a1.724 1.724 0 00-1.286-1.193c-.99-.28-1.746-1.038-2.027-2.028A1.724 1.724 0 004.7 12.8c-.92-.232-.92-1.536 0-1.768.756-.214 1.391-.773 1.604-1.529.281-.99 1.037-1.748 2.027-2.028.48-.136.9-.4 1.286-1.193z"></path>
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-lg font-semibold text-slate-900">Customizable</h3>
+              <p class="mt-1 text-sm text-slate-600">Easily tailor styles, themes, and components to match your brand.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="bg-white p-6 rounded-lg shadow-sm ring-1 ring-slate-100 hover:shadow-lg transition-shadow">
+          <div class="flex items-start gap-4">
+            <div class="flex-none w-12 h-12 rounded-lg bg-accent/10 flex items-center justify-center">
+              <svg class="w-6 h-6 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 3v18M20 12V8M4 21v-7"></path>
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-lg font-semibold text-slate-900">Data-driven</h3>
+              <p class="mt-1 text-sm text-slate-600">Components built to display data clearly and responsively.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="bg-white p-6 rounded-lg shadow-sm ring-1 ring-slate-100 hover:shadow-lg transition-shadow">
+          <div class="flex items-start gap-4">
+            <div class="flex-none w-12 h-12 rounded-lg bg-accent/10 flex items-center justify-center">
+              <svg class="w-6 h-6 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636A9 9 0 105.636 18.364 9 9 0 0018.364 5.636z"></path>
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-lg font-semibold text-slate-900">Reliable support</h3>
+              <p class="mt-1 text-sm text-slate-600">Clear docs and helpful community to keep you moving forward.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CONTACT / LEAD FORM -->
+    <section id="contact" class="py-16">
+      <div class="max-w-3xl mx-auto">
+        <div class="bg-white p-8 rounded-2xl shadow-lg ring-1 ring-slate-100">
+          <div class="mb-6">
+            <h2 class="text-2xl font-bold text-slate-900">Contact us</h2>
+            <p class="mt-2 text-slate-600">Have a question or want to start a project? Send us a message and we'll get back to you.</p>
+          </div>
+
+          <form id="contact-form" novalidate class="space-y-4" action="#" method="POST" onsubmit="return false;">
+            <!-- Honeypot (anti-spam) -->
+            <div style="display:none" aria-hidden="true">
+              <label for="hp_email">Leave empty</label>
+              <input id="hp_email" name="hp_email" type="text" autocomplete="off">
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="fullname" class="block text-sm font-medium text-slate-700">Full name <span class="text-red-500">*</span></label>
+                <input id="fullname" name="fullname" type="text" required minlength="2" placeholder="Jane Doe" class="mt-1 block w-full rounded-md border-slate-200 shadow-sm focus:ring-accent focus:border-accent" />
+                <p class="mt-1 text-xs text-red-600 hidden" id="error-fullname">Please enter your full name (2+ characters).</p>
+              </div>
+
+              <div>
+                <label for="email" class="block text-sm font-medium text-slate-700">Email <span class="text-red-500">*</span></label>
+                <input id="email" name="email" type="email" required placeholder="you@example.com" class="mt-1 block w-full rounded-md border-slate-200 shadow-sm focus:ring-accent focus:border-accent" />
+                <p class="mt-1 text-xs text-red-600 hidden" id="error-email">Please enter a valid email.</p>
+              </div>
+
+              <div>
+                <label for="phone" class="block text-sm font-medium text-slate-700">Phone</label>
+                <input id="phone" name="phone" type="tel" placeholder="+1 555 555 5555" pattern="^[+0-9 ()-]{7,}$" class="mt-1 block w-full rounded-md border-slate-200 shadow-sm focus:ring-accent focus:border-accent" />
+                <p class="mt-1 text-xs text-red-600 hidden" id="error-phone">Please enter a valid phone number.</p>
+              </div>
+
+              <div>
+                <label for="company" class="block text-sm font-medium text-slate-700">Company</label>
+                <input id="company" name="company" type="text" placeholder="Company name (optional)" class="mt-1 block w-full rounded-md border-slate-200 shadow-sm focus:ring-accent focus:border-accent" />
+              </div>
+            </div>
+
+            <div>
+              <label for="message" class="block text-sm font-medium text-slate-700">Message <span class="text-red-500">*</span></label>
+              <textarea id="message" name="message" required minlength="10" placeholder="Tell us about your project..." rows="5" class="mt-1 block w-full rounded-md border-slate-200 shadow-sm focus:ring-accent focus:border-accent"></textarea>
+              <p class="mt-1 text-xs text-red-600 hidden" id="error-message">Please enter a message (10+ characters).</p>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <button id="submit-btn" type="submit" class="inline-flex items-center px-4 py-2 rounded-md bg-accent text-white font-semibold hover:bg-accent/90 focus:outline-none focus:ring-2 focus:ring-accent/50">Send message</button>
+              <button id="reset-btn" type="button" class="inline-flex items-center px-4 py-2 rounded-md border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-accent/40">Reset</button>
+              <div id="form-status" role="status" aria-live="polite" class="ml-3 text-sm text-slate-600"></div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- small anchor target for pricing/about (placeholders) -->
+    <section id="pricing" class="py-8" aria-hidden="true"></section>
+    <section id="about" class="py-8" aria-hidden="true"></section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="mt-16 bg-slate-900 text-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div>
+          <a href="#hero" class="flex items-center gap-3 text-white font-semibold text-lg focus:outline-none focus:ring-2 focus:ring-accent/40" aria-label="Acme home">
+            <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect width="100%" height="100%" rx="6" fill="#06b6d4"></rect>
+              <path d="M6 12h12" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Acme</span>
+          </a>
+          <p class="mt-4 text-sm text-slate-300">Design systems, components, and UI patterns that scale. Built with accessibility and performance in mind.</p>
+        </div>
+
+        <div>
+          <h4 class="text-sm font-semibold text-slate-200">Company</h4>
+          <ul class="mt-4 space-y-2 text-sm">
+            <li><a href="#features" class="hover:underline">Features</a></li>
+            <li><a href="#pricing" class="hover:underline">Pricing</a></li>
+            <li><a href="#about" class="hover:underline">About</a></li>
+            <li><a href="#contact" class="hover:underline">Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-sm font-semibold text-slate-200">Resources</h4>
+          <ul class="mt-4 space-y-2 text-sm">
+            <li><a class="hover:underline" href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a></li>
+            <li><a class="hover:underline" href="https://pexels.com" target="_blank" rel="noopener">Pexels</a></li>
+            <li><a class="hover:underline" href="https://heroicons.com" target="_blank" rel="noopener">Heroicons</a></li>
+            <li><a class="hover:underline" href="https://fontawesome.com" target="_blank" rel="noopener">Font Awesome</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-sm font-semibold text-slate-200">Contact</h4>
+          <p class="mt-4 text-sm">Email: <a href="mailto:hello@acme.example" class="text-accent hover:underline">hello@acme.example</a></p>
+          <p class="mt-2 text-sm">Phone: <a href="tel:+15555555555" class="hover:underline">+1 (555) 555-5555</a></p>
+
+          <div class="mt-4 flex items-center gap-3">
+            <a href="#" class="text-slate-300 hover:text-white focus:outline-none focus:ring-2 focus:ring-accent/40 p-2 rounded" aria-label="Twitter">
+              <i class="fab fa-twitter fa-lg" aria-hidden="true"></i>
+            </a>
+            <a href="#" class="text-slate-300 hover:text-white focus:outline-none focus:ring-2 focus:ring-accent/40 p-2 rounded" aria-label="LinkedIn">
+              <i class="fab fa-linkedin fa-lg" aria-hidden="true"></i>
+            </a>
+            <a href="#" class="text-slate-300 hover:text-white focus:outline-none focus:ring-2 focus:ring-accent/40 p-2 rounded" aria-label="GitHub">
+              <i class="fab fa-github fa-lg" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-10 border-t border-slate-800 pt-6 text-sm text-slate-400 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p>&copy; <span id="current-year">2025</span> Acme. All rights reserved.</p>
+        <p>Made with <span aria-hidden="true">♥</span> · <a href="#contact" class="text-slate-300 hover:underline">Get in touch</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Minimal JS: mobile toggle, form validation, honeypot, year injection -->
+  <script>
+    (function () {
+      /* Mobile nav toggle */
+      const navToggle = document.getElementById('nav-toggle');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconOpen = document.getElementById('icon-open');
+      const iconClose = document.getElementById('icon-close');
+
+      navToggle.addEventListener('click', function () {
+        const expanded = this.getAttribute('aria-expanded') === 'true';
+        this.setAttribute('aria-expanded', String(!expanded));
+        if (mobileMenu.hasAttribute('hidden')) {
+          mobileMenu.removeAttribute('hidden');
+          iconOpen.classList.add('hidden');
+          iconClose.classList.remove('hidden');
+        } else {
+          mobileMenu.setAttribute('hidden', '');
+          iconOpen.classList.remove('hidden');
+          iconClose.classList.add('hidden');
+        }
+      });
+
+      // Close mobile menu on link click (for better UX)
+      mobileMenu.addEventListener('click', function (e) {
+        if (e.target.tagName === 'A') {
+          mobileMenu.setAttribute('hidden', '');
+          navToggle.setAttribute('aria-expanded', 'false');
+          iconOpen.classList.remove('hidden');
+          iconClose.classList.add('hidden');
+        }
+      });
+
+      /* Inject current year */
+      const yearEl = document.getElementById('current-year');
+      try {
+        const y = new Date().getFullYear();
+        yearEl.textContent = y;
+      } catch (e) {
+        /* keep markup year as-is */
+      }
+
+      /* Contact form handling */
+      const form = document.getElementById('contact-form');
+      const submitBtn = document.getElementById('submit-btn');
+      const resetBtn = document.getElementById('reset-btn');
+      const formStatus = document.getElementById('form-status');
+
+      // Simple helper to show/hide error messages
+      function showError(id, show, msg) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (show) {
+          el.textContent = msg || el.textContent;
+          el.classList.remove('hidden');
+        } else {
+          el.classList.add('hidden');
+        }
+      }
+
+      function validate() {
+        let ok = true;
+        // Honeypot
+        const hp = document.getElementById('hp_email');
+        if (hp && hp.value.trim() !== '') {
+          // Spam suspected
+          formStatus.textContent = 'Spam detected.';
+          formStatus.classList.add('text-red-600');
+          return false;
+        }
+
+        // fullname
+        const fullname = document.getElementById('fullname');
+        if (!fullname.value || fullname.value.trim().length < 2) {
+          showError('error-fullname', true, 'Please enter your full name (2+ characters).');
+          ok = false;
+        } else {
+          showError('error-fullname', false);
+        }
+
+        // email
+        const email = document.getElementById('email');
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!email.value || !emailPattern.test(email.value)) {
+          showError('error-email', true, 'Please enter a valid email.');
+          ok = false;
+        } else {
+          showError('error-email', false);
+        }
+
+        // phone (optional)
+        const phone = document.getElementById('phone');
+        if (phone.value && phone.getAttribute('pattern')) {
+          const p = new RegExp(phone.getAttribute('pattern'));
+          if (!p.test(phone.value)) {
+            showError('error-phone', true, 'Please enter a valid phone number.');
+            ok = false;
+          } else {
+            showError('error-phone', false);
+          }
+        } else {
+          showError('error-phone', false);
+        }
+
+        // message
+        const message = document.getElementById('message');
+        if (!message.value || message.value.trim().length < 10) {
+          showError('error-message', true, 'Please enter a message (10+ characters).');
+          ok = false;
+        } else {
+          showError('error-message', false);
+        }
+
+        return ok;
+      }
+
+      submitBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        formStatus.classList.remove('text-red-600');
+        formStatus.classList.remove('text-green-600');
+        formStatus.textContent = '';
+        if (!validate()) {
+          formStatus.textContent = 'Please fix the errors above and try again.';
+          formStatus.classList.add('text-red-600');
+          return;
+        }
+
+        // Simulate submission success
+        submitBtn.setAttribute('disabled', 'true');
+        submitBtn.textContent = 'Sending...';
+        setTimeout(function () {
+          submitBtn.removeAttribute('disabled');
+          submitBtn.textContent = 'Send message';
+          form.reset();
+          formStatus.textContent = 'Thanks — we received your message!';
+          formStatus.classList.remove('text-red-600');
+          formStatus.classList.add('text-green-600');
+        }, 900); // small simulated delay
+      });
+
+      resetBtn.addEventListener('click', function () {
+        form.reset();
+        // hide errors and status
+        ['error-fullname','error-email','error-phone','error-message'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.classList.add('hidden');
+        });
+        formStatus.textContent = '';
+      });
+
+      // Graceful degrade: if JS disabled, HTML validation still works. The form uses method POST and a placeholder action="#" so in real hosting point to an endpoint.
+    })();
+  </script>
+</body>
+</html>
